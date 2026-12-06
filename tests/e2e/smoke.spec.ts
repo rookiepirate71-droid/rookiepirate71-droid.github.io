@@ -22,11 +22,13 @@ test("smoke: renders 3D landing + palette switcher", async ({ page }) => {
 test("sections + footer present", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#hero")).toBeVisible();
-  await expect(page.locator("#work")).toBeVisible();
-  await expect(page.locator("#about")).toBeVisible();
+  await expect(page.locator("#features")).toBeVisible();
+  await expect(page.locator("#how")).toBeVisible();
+  await expect(page.locator("#pricing")).toBeVisible();
   await expect(page.locator("#contact")).toBeVisible();
   await expect(page.getByRole("navigation", { name: /primary/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /skip to content/i })).toBeAttached();
+  await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
 test("all four palettes switchable", async ({ page }) => {

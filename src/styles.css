@@ -136,3 +136,51 @@ a { color: var(--ink); }
 .palette-switcher { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .palette-switcher button { padding: .5em .9em; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: var(--bg); color: var(--ink); cursor: pointer; }
 .palette-switcher button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+
+/* ---- frosted glassmorphism ---- */
+.glass {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 16px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+/* subtle translucent backdrop behind glass so it reads on flat bg */
+body { background-image: radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 45%), radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 45%); }
+
+/* ---- fluid dither wave on payment / pricing cards ---- */
+.pricing-card { position: relative; overflow: hidden; isolation: isolate; }
+.pricing-card > * { position: relative; z-index: 1; }
+.pricing-card::before {
+  content: ""; position: absolute; inset: -50%; z-index: 0; pointer-events: none; opacity: 0;
+  background-image:
+    repeating-linear-gradient(90deg, color-mix(in srgb,var(--accent) 60%, transparent) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, color-mix(in srgb,var(--ink) 45%, transparent) 0 2px, transparent 2px 4px),
+    linear-gradient(115deg, transparent 30%, color-mix(in srgb,var(--accent) 22%, transparent) 50%, transparent 70%);
+  background-size: 8px 100%, 8px 100%, 240% 240%;
+  background-position: 0 0, 4px 0, 0% 0%;
+  mix-blend-mode: screen;
+  filter: saturate(1.2);
+  transition: opacity .3s ease;
+}
+.pricing-card:hover::before,
+.pricing-card:focus-within::before,
+.pricing-card:active::before,
+.pricing-card.is-placed::before { opacity: .9; animation: dither-wave 1.4s linear infinite; }
+
+@keyframes dither-wave {
+  0%   { background-position: 0 0, 4px 0, 0% 50%; }
+  25%  { background-position: 2px 0, 6px 0, 50% 25%; }
+  50%  { background-position: 4px 0, 8px 0, 100% 50%; }
+  75%  { background-position: 2px 0, 6px 0, 50% 75%; }
+  100% { background-position: 0 0, 4px 0, 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-card:hover::before,
+  .pricing-card:focus-within::before,
+  .pricing-card:active::before,
+  .pricing-card.is-placed::before { opacity: .5; animation: none; }
+}
