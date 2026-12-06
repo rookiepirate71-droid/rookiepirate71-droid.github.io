@@ -380,9 +380,10 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: $GITHUB_PAGES_URL
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4
 ~~~
 
 - [ ] base "/" (Task 1); confirm actions versions current at build time; commit "ci: GitHub Pages deploy".
