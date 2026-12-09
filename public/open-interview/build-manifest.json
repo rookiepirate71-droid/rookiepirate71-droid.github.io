@@ -11,7 +11,7 @@
       "#1A1A1A"
     ]
   },
-  "built_at": "2026-12-09T18:15:27.472Z",
+  "built_at": "2026-12-09T18:43:12.463Z",
   "assets": {
     "public/3d/card-01-rune-desktop.png": {
       "bytes": 591627,
@@ -36,6 +36,30 @@
     "public/3d/card-06-ivy-vision.png": {
       "bytes": 578609,
       "sha256": "3adba9d6d671f0ee563d9b66edf5e219dffa7ba480c33acee3f7c74b6cf1ad2d"
+    },
+    "public/3d/turntable-01-rune-desktop.webp": {
+      "bytes": 145618,
+      "sha256": "3329b5ab0a997de813620db3af231740382077a2bf9186d3e51dfe6c70d98804"
+    },
+    "public/3d/turntable-02-duplex-voice.webp": {
+      "bytes": 232154,
+      "sha256": "9d3dae8a36e3d5c07e7827780b800b419e4463acb82bbda77b76ea88c8432e27"
+    },
+    "public/3d/turntable-03-evidence-rubric.webp": {
+      "bytes": 123168,
+      "sha256": "59dad822cbed4ad2bed34df8a87f519f71cf0da4eaa9469dade782348b4bf0bd"
+    },
+    "public/3d/turntable-04-vault-privacy.webp": {
+      "bytes": 244636,
+      "sha256": "f2f880125e8a81ddf7ce99752dbbee640da025401cf05596c2d1488072c65129"
+    },
+    "public/3d/turntable-05-six-modes.webp": {
+      "bytes": 131356,
+      "sha256": "1ac33eb22e58a1418893c85b53bfe55dc6764f00c211a1dd546f3962cb5829f7"
+    },
+    "public/3d/turntable-06-ivy-vision.webp": {
+      "bytes": 161658,
+      "sha256": "5d473bd80dbbe3020b41e572ef3879b8a0457e21f182b08ee7499d3747cd286e"
     },
     "public/rune-ui-obsidian.png": {
       "bytes": 340430,
