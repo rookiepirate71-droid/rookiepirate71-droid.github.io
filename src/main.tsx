@@ -1,10 +1,3 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App";
-import "./styles.css";
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Tensorline removed: the root site now redirects to Open Interview (the default site).
+window.location.replace('/open-interview/' + window.location.search + window.location.hash);
+export {};
